@@ -1,792 +1,279 @@
-<title>Using Copilot to manage your Outlook inbox</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Enhancing Technologies: A Practical Guide for Privacy Professionals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
-/* Layout: a fixed 16:9 slide stage centred in the viewport, scaled by container units; a thin top tracker and a bottom control bar; notes dock on the right. */
-:root{
-  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141B2D; --ink-2:#4F5870; --line:#D8DDE6;
-  --navy:#0B2545; --navy-ink:#FFFFFF; --accent:#0E7C7B; --accent-soft:#E2F1F0;
-  --hi:#B42318; --hi-soft:#FBEAE7; --warn:#B54708; --warn-soft:#FDEFE2; --lo:#6B7280;
-  --ol-bg:#FFFFFF; --ol-chrome:#F3F4F6; --ol-line:#E2E4E8; --ol-blue:#0F6CBD; --ol-sel:#E8F1FB; --ol-ink:#242424; --ol-muted:#616161; --ol-cp:#F4F0FF;
-  --font-display:'Libre Franklin','Segoe UI',Arial,sans-serif;
-  --font-body:'Source Sans 3','Segoe UI',Arial,sans-serif;
-  --font-mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
-  --font-ui:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0E1420; --surface:#171E2E; --ink:#E9EDF5; --ink-2:#A6AFC2; --line:#2B3548;
-  --navy:#17325E; --navy-ink:#FFFFFF; --accent:#45B8B4; --accent-soft:#163B3A;
-  --hi:#F39289; --hi-soft:#3B201D; --warn:#F3A95F; --warn-soft:#3B2A14; --lo:#8A93A6;
-  --ol-bg:#1C1C1C; --ol-chrome:#2A2A2A; --ol-line:#3B3B3B; --ol-blue:#5AA9EA; --ol-sel:#243A52; --ol-ink:#F1F1F1; --ol-muted:#A8A8A8; --ol-cp:#2C2640;
-  color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0E1420; --surface:#171E2E; --ink:#E9EDF5; --ink-2:#A6AFC2; --line:#2B3548;
-  --navy:#17325E; --navy-ink:#FFFFFF; --accent:#45B8B4; --accent-soft:#163B3A;
-  --hi:#F39289; --hi-soft:#3B201D; --warn:#F3A95F; --warn-soft:#3B2A14; --lo:#8A93A6;
-  --ol-bg:#1C1C1C; --ol-chrome:#2A2A2A; --ol-line:#3B3B3B; --ol-blue:#5AA9EA; --ol-sel:#243A52; --ol-ink:#F1F1F1; --ol-muted:#A8A8A8; --ol-cp:#2C2640;
-  color-scheme:dark }
+section { box-sizing: border-box; padding: 128px; background: #F7F5F0; color: #3A4658; font-family: 'Inter', Arial, sans-serif; display: flex; flex-direction: column; }
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 96px; line-height: 1.05; color: #14213D; margin: 0; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 64px; line-height: 1.1; color: #14213D; margin: 0 0 56px; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.2; color: #14213D; margin: 0 0 20px; }
+p { font-size: 30px; line-height: 1.4; margin: 0; }
+ul { margin: 0; padding-left: 32px; }
+li { font-size: 28px; line-height: 1.4; margin: 0 0 14px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1C6F69; margin: 0 0 20px; }
+.tag { font-size: 24px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1C6F69; margin: 0 0 16px; }
 
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.45;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.dark { background: #14213D; color: #C9D3E3; }
+.dark h1, .dark h2, .dark h3 { color: #F7F5F0; }
+.dark .eyebrow, .dark .tag { color: #7FD1C7; }
+.alt { background: #E9EEF0; }
+.accent { background: #F2B544; color: #14213D; justify-content: center; }
+.accent .eyebrow { color: #14213D; }
 
-.deck{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
-.tracker{display:flex;gap:6px;flex-wrap:wrap}
-.tracker button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:12px;letter-spacing:.02em;color:var(--ink-2)}
-.tracker button.on{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
-.topbar .tools{display:flex;gap:6px}
-.topbar .tools button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12px}
-.topbar .tools button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.cover { justify-content: flex-end; }
+.cover .sub { font-size: 40px; line-height: 1.3; color: #C9D3E3; margin: 32px 0 56px; width: 1300px; }
+.cover .by { font-size: 28px; color: #7FD1C7; }
 
-.stagewrap{min-height:0;display:grid;grid-template-columns:1fr;gap:12px;align-items:center;justify-items:center}
-.stagewrap.notes-open{grid-template-columns:minmax(0,1fr) minmax(220px,320px)}
-.stage{container-type:inline-size;width:min(100%, calc((100vh - 110px) * 16 / 9));max-width:100%;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,20,40,.08);position:relative;overflow:hidden}
-.slide{position:absolute;inset:0;display:none;grid-template-rows:auto 1fr auto;gap:1.1em;padding:2.4em 3.2em 1.6em;font-size:clamp(9px,1.5cqi,21px);overflow:auto;min-width:0}
-.slide.active{display:grid;animation:fade .25s ease}
-@keyframes fade{from{opacity:.4}to{opacity:1}}
-.slide>header .eyebrow{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 .35em}
-.slide>header h2{font-family:var(--font-display);font-weight:600;font-size:1.85em;line-height:1.18;margin:0;text-wrap:balance;max-width:28em}
-.slide>header h2 .thin{font-weight:500;color:var(--ink-2)}
-.slide>.body{min-height:0;min-width:0}
-.slide>footer{display:flex;justify-content:space-between;gap:1em;font-size:.68em;color:var(--ink-2);border-top:1px solid var(--line);padding-top:.7em}
-.slide>footer .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-p{margin:0}
-.lead{font-size:1.1em;max-width:36em;color:var(--ink)}
-.muted{color:var(--ink-2)}
-.small{font-size:.82em}
-ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:.45em}
-ul.clean li{padding-left:1.1em;position:relative}
-ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:.45em;height:.45em;background:var(--accent);border-radius:1px}
-.cols{display:grid;gap:1.4em;min-width:0}
-.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cols-21{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-.cols-12{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-.cols>*{min-width:0}
-.panel{border:1px solid var(--line);border-radius:4px;padding:1em 1.1em;background:var(--surface)}
-.panel h3{font-family:var(--font-display);font-size:.95em;margin:0 0 .5em;font-weight:600}
-.takeaway{background:var(--navy);color:var(--navy-ink);padding:1em 1.2em;border-left:.35em solid var(--accent);border-radius:2px}
-.takeaway strong{font-family:var(--font-display);font-weight:600;display:block;margin-bottom:.25em;font-size:.9em;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.kicker{font-family:var(--font-display);font-size:2.6em;font-weight:700;line-height:1;color:var(--navy)}
-.step{display:grid;grid-template-columns:2.2em 1fr;gap:.7em;align-items:start}
-.step .n{font-family:var(--font-display);font-weight:700;font-size:1.3em;color:var(--accent);line-height:1.2}
-.chip{display:inline-flex;align-items:center;gap:.35em;border-radius:999px;padding:.15em .7em;font-size:.78em;font-weight:600;letter-spacing:.02em}
-.chip.hi{background:var(--hi-soft);color:var(--hi)}
-.chip.warn{background:var(--warn-soft);color:var(--warn)}
-.chip.ok{background:var(--accent-soft);color:var(--accent)}
-.chip.lo{background:var(--bg);color:var(--lo);border:1px solid var(--line)}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:.4em .9em;font-size:.85em;font-weight:600;display:inline-flex;align-items:center;gap:.4em}
-.btn.primary{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
-.btn.on{background:var(--accent-soft);border-color:var(--accent)}
-.btn:disabled{opacity:.5;cursor:default}
-.prompt{display:grid;grid-template-columns:1fr auto;gap:.6em;align-items:center;border:1px solid var(--line);border-left:.3em solid var(--accent);background:var(--bg);padding:.6em .8em;border-radius:3px;font-family:var(--font-mono);font-size:.78em;line-height:1.4}
-.prompt .copy{font-family:var(--font-body);font-size:.95em;padding:.25em .6em;border:1px solid var(--line);background:var(--surface);border-radius:3px;white-space:nowrap}
-.prompt .copy.done{background:var(--accent-soft);border-color:var(--accent)}
-table.data{border-collapse:collapse;width:100%;font-size:.82em}
-table.data th,table.data td{text-align:left;padding:.45em .6em;border-bottom:1px solid var(--line);vertical-align:top}
-table.data th{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
-table.data td.d{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tablewrap{overflow-x:auto}
-.note{font-size:.78em;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.5em;margin-top:.6em}
-.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
-.src a:hover{border-bottom-color:var(--accent)}
-.illus{font-size:.68em;color:var(--ink-2);display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
-.illus .tag{border:1px solid var(--line);border-radius:3px;padding:.1em .5em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.9em}
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: #FFFDF9; border-top: 6px solid #1C6F69; border-radius: 12px; padding: 40px 40px 26px; }
+.alt .card { background: #FBFBF8; }
+.dark .card { background: #1F2E50; border-top-color: #7FD1C7; }
+.dark .card li, .dark .card p { color: #C9D3E3; }
+.card.caution { border-top-color: #D98E04; }
+.card.caution .tag { color: #8A5A00; }
+.card .members { font-size: 26px; line-height: 1.45; color: #14213D; margin: 0 0 18px; }
+.card .ask { font-size: 24px; color: #3A4658; font-style: italic; }
 
-/* Outlook recreation */
-.ol{font-family:var(--font-ui);background:var(--ol-bg);color:var(--ol-ink);border:1px solid var(--ol-line);border-radius:6px;overflow:hidden;font-size:.74em;display:grid;grid-template-rows:auto 1fr;min-width:0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.ol-top{display:flex;align-items:center;gap:.8em;padding:.45em .9em;background:var(--ol-chrome);border-bottom:1px solid var(--ol-line)}
-.ol-top .brand{font-weight:600}
-.ol-top .search{flex:1;background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:4px;padding:.25em .7em;color:var(--ol-muted);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ol-cp{display:inline-flex;align-items:center;gap:.35em;border:1px solid var(--ol-line);background:var(--ol-bg);border-radius:4px;padding:.25em .6em;font-weight:600;position:relative}
-.ol-cp .sp{color:var(--ol-blue)}
-.ol-cp .caret{color:var(--ol-muted);font-size:.8em}
-.ol-main{display:grid;grid-template-columns:7em minmax(0,1.25fr) minmax(0,1fr);min-height:0}
-.ol-nav{border-right:1px solid var(--ol-line);padding:.5em 0;background:var(--ol-chrome)}
-.ol-nav div{padding:.3em .9em;color:var(--ol-muted)}
-.ol-nav div.on{color:var(--ol-ink);font-weight:600;background:var(--ol-sel);border-left:2px solid var(--ol-blue)}
-.ol-list{border-right:1px solid var(--ol-line);display:grid;grid-template-rows:auto 1fr;min-height:0}
-.ol-list .tabs{display:flex;gap:1em;padding:.5em .9em;border-bottom:1px solid var(--ol-line);align-items:center}
-.ol-list .tabs b{border-bottom:2px solid var(--ol-blue);padding-bottom:.2em}
-.ol-list .tabs .filter{margin-left:auto;color:var(--ol-blue);font-weight:600;display:inline-flex;gap:.3em;align-items:center;position:relative}
-.ol-list .msgs{overflow:auto;min-height:0}
-.msg{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:.5em;padding:.5em .8em;border-bottom:1px solid var(--ol-line);cursor:pointer;align-items:start}
-.msg:hover{background:var(--ol-chrome)}
-.msg.sel{background:var(--ol-sel);box-shadow:inset 3px 0 0 var(--ol-blue)}
-.msg .av{width:1.5em;height:1.5em;border-radius:50%;background:var(--ol-blue);color:#fff;font-size:.75em;display:grid;place-items:center;font-weight:600;margin-top:.15em}
-.msg .av.ext{background:#8E562E}
-.msg .from{font-weight:600;display:flex;align-items:center;gap:.4em;min-width:0}
-.msg .from span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msg .subj{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msg .prev{color:var(--ol-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95em}
-.msg .prev.cp{color:var(--ol-ink)}
-.msg .prev.cp::before{content:"✦ ";color:var(--ol-blue)}
-.msg .time{color:var(--ol-muted);font-size:.9em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pri{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:3px;font-size:.85em;font-weight:700;flex:none}
-.pri.hi{background:#FDE7E7;color:#C4262E}
-.pri.lo{background:#EAEAEA;color:#6A6A6A}
-:root[data-theme="dark"] .pri.hi{background:#4A1F22;color:#FF8A8A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pri.hi{background:#4A1F22;color:#FF8A8A}}
-.ol-read{padding:.9em 1em;overflow:auto;min-height:0;display:grid;gap:.7em;align-content:start}
-.ol-read h4{margin:0;font-size:1.15em;font-weight:600}
-.ol-read .meta{color:var(--ol-muted);font-size:.9em}
-.cpbox{background:var(--ol-cp);border:1px solid var(--ol-line);border-radius:6px;padding:.6em .8em;font-size:.95em}
-.cpbox .h{font-weight:600;display:flex;align-items:center;gap:.4em;margin-bottom:.25em}
-.cpbox .h .sp{color:var(--ol-blue)}
-.cpbox .more{color:var(--ol-blue);font-weight:600;cursor:pointer;font-size:.9em}
-.cpbox ol{margin:.3em 0 0 1.2em;padding:0}
-.cpbox .cite{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;border-radius:50%;background:var(--ol-blue);color:#fff;font-size:.7em;font-weight:700;vertical-align:middle}
-.ol-read .att{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--ol-line);border-radius:4px;padding:.35em .6em;background:var(--ol-chrome)}
-.ol-read .body{white-space:pre-line}
-.dropdown{position:absolute;top:110%;right:0;background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:.35em;min-width:11em;z-index:5;font-weight:400;color:var(--ol-ink);text-align:left}
-.dropdown div{padding:.35em .7em;border-radius:4px;white-space:nowrap}
-.dropdown div.on{background:var(--ol-sel);font-weight:600}
-.dropdown div.sep{border-top:1px solid var(--ol-line);padding:0;margin:.2em 0}
-.callout{position:relative;border:1px solid var(--accent);background:var(--accent-soft);border-radius:4px;padding:.5em .7em;font-size:.8em}
-.callout.hi{border-color:var(--hi);background:var(--hi-soft)}
-.settings{font-family:var(--font-ui);font-size:.74em;background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:8em 1fr;min-width:0}
-.settings .side{background:var(--ol-chrome);border-right:1px solid var(--ol-line);padding:.6em 0}
-.settings .side div{padding:.35em .9em;color:var(--ol-muted)}
-.settings .side div.on{background:var(--ol-sel);color:var(--ol-ink);font-weight:600;border-left:2px solid var(--ol-blue)}
-.settings .pane{padding:.9em 1em;display:grid;gap:.6em;align-content:start}
-.settings .pane h5{margin:0;font-size:1.1em}
-.toggle{display:flex;align-items:center;gap:.6em}
-.toggle .sw{width:2.4em;height:1.25em;border-radius:1em;background:var(--ol-blue);position:relative;flex:none}
-.toggle .sw::after{content:"";position:absolute;top:.15em;right:.15em;width:.95em;height:.95em;border-radius:50%;background:#fff}
-.toggle .sw.off{background:#9A9A9A}
-.toggle .sw.off::after{right:auto;left:.15em}
-.rule-in{border:1px solid var(--ol-line);border-radius:4px;padding:.4em .6em;background:var(--ol-bg);display:flex;justify-content:space-between;gap:.5em}
-.rule-in .x{color:var(--ol-muted)}
-.chat{font-family:var(--font-ui);font-size:.74em;background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:6px;display:grid;grid-template-rows:auto 1fr auto;min-height:0;min-width:0}
-.chat .head{padding:.5em .9em;border-bottom:1px solid var(--ol-line);font-weight:600;display:flex;gap:.4em;align-items:center}
-.chat .log{padding:.8em;overflow:auto;display:grid;gap:.7em;align-content:start;min-height:0}
-.chat .u{justify-self:end;background:var(--ol-sel);border-radius:8px 8px 2px 8px;padding:.5em .8em;max-width:90%}
-.chat .a{background:var(--ol-cp);border-radius:8px 8px 8px 2px;padding:.6em .8em;max-width:100%;min-width:0}
-.chat .a table{border-collapse:collapse;width:100%;margin-top:.4em}
-.chat .a th,.chat .a td{text-align:left;padding:.3em .4em;border-bottom:1px solid var(--ol-line);vertical-align:top}
-.chat .a th{font-size:.85em;color:var(--ol-muted)}
-.chat .in{display:flex;gap:.5em;padding:.6em .8em;border-top:1px solid var(--ol-line)}
-.chat .in .box{flex:1;border:1px solid var(--ol-line);border-radius:4px;padding:.35em .6em;color:var(--ol-muted);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.chat .dots{color:var(--ol-muted)}
-.hl{background:var(--warn-soft);outline:2px solid var(--warn);border-radius:2px}
-.notes{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px;font-size:13px;align-self:stretch;overflow:auto;max-height:calc(100vh - 110px)}
-.notes h4{margin:0 0 8px;font-family:var(--font-display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.notes p{margin:0 0 8px;color:var(--ink)}
-.notes .t{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:12px}
-.bar{display:flex;align-items:center;gap:10px;padding-block:10px;font-size:13px;color:var(--ink-2)}
-.bar button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 12px}
-.bar .counter{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
-.bar .prog{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
-.bar .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
-.bar .hint{white-space:nowrap}
-.help[hidden],.notes[hidden]{display:none!important}
-.help{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:20;padding:16px}
-.help .card{background:var(--surface);color:var(--ink);border-radius:6px;padding:20px 24px;max-width:420px;width:100%;font-size:14px}
-.help .card h3{margin:0 0 10px;font-family:var(--font-display)}
-.help .card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
-.help .card dt{font-family:var(--font-mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:1px 6px;text-align:center}
-.help .card dd{margin:0}
-.title-slide{background:var(--navy);color:var(--navy-ink)}
-.title-slide>footer{border-top-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
-.title-slide .eyebrow{color:#9BD9D6}
-.title-slide h1{font-family:var(--font-display);font-size:3em;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;max-width:14em}
-.title-slide .sub{font-size:1.15em;opacity:.9;max-width:34em}
-.title-slide .meta{display:flex;gap:2.5em;flex-wrap:wrap;font-size:.8em;opacity:.85;margin-top:1.2em}
-.title-slide .meta b{display:block;font-size:.8em;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:.2em}
-.divider{background:var(--navy);color:var(--navy-ink)}
-.divider .kicker{color:#9BD9D6;font-size:5em}
-.divider h2{color:var(--navy-ink)}
-.divider>footer{border-top-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em}
-.three .card{border-top:.3em solid var(--accent);padding-top:.8em;display:grid;gap:.5em;align-content:start}
-.three .card .n{font-family:var(--font-display);font-size:2em;font-weight:700;color:var(--navy);line-height:1}
-.three .card h3{font-family:var(--font-display);font-size:1.05em;margin:0;font-weight:600}
-.three .card p{font-size:.9em;color:var(--ink-2)}
-.three .card .q{font-family:var(--font-mono);font-size:.74em;background:var(--bg);border:1px solid var(--line);padding:.4em .6em;border-radius:3px}
-.checklist{display:grid;gap:.4em;font-size:.9em}
-.checklist label{display:flex;gap:.6em;align-items:start;cursor:pointer}
-.checklist input{margin-top:.3em;accent-color:var(--accent)}
-.rules{display:grid;gap:.5em}
-.rule{display:grid;grid-template-columns:1fr auto;gap:.6em;align-items:center;border:1px solid var(--line);border-radius:3px;padding:.45em .7em;background:var(--surface);font-size:.86em}
-.rule code{font-family:var(--font-mono);font-size:.92em}
-.rule .copy{font-size:.85em;padding:.2em .55em;border:1px solid var(--line);border-radius:3px;background:var(--bg);white-space:nowrap}
-.rule .copy.done{background:var(--accent-soft);border-color:var(--accent)}
-.legend{display:flex;gap:1.2em;flex-wrap:wrap;font-size:.8em;color:var(--ink-2);align-items:center}
-.hot{position:relative}
-.hot .pin{position:absolute;width:1.5em;height:1.5em;border-radius:50%;background:var(--warn);color:#fff;font-weight:700;font-size:.75em;display:grid;place-items:center;box-shadow:0 0 0 .25em var(--warn-soft);cursor:help;z-index:3}
-.pinlist{display:grid;gap:.4em;font-size:.82em}
-.pinlist div{display:grid;grid-template-columns:1.6em 1fr;gap:.5em;align-items:start}
-.pinlist b{width:1.4em;height:1.4em;border-radius:50%;background:var(--warn);color:#fff;font-size:.8em;display:grid;place-items:center}
-@media (max-width:760px){
-  .stage{aspect-ratio:auto;height:calc(100vh - 120px);width:100%}
-  .slide{font-size:12px;padding:1.4em 1.2em 1.2em}
-  .cols-2,.cols-3,.cols-21,.cols-12,.three{grid-template-columns:1fr}
-  .ol-main{grid-template-columns:1fr}
-  .ol-nav{display:none}
-  .ol-read{border-top:1px solid var(--ol-line)}
-  .settings{grid-template-columns:1fr}
-  .stagewrap.notes-open{grid-template-columns:1fr}
-  .notes{max-height:200px}
-  .bar .hint{display:none}
-  .title-slide h1{font-size:2.2em}
-}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:1.4em;align-items:start}
-.flow .arrow{font-size:2.2em;color:var(--line);line-height:1;align-self:center;padding-top:3em}
-.stepcol{display:grid;gap:.6em;align-content:start;min-width:0}
-.stepcol h3{font-family:var(--font-display);font-size:1.3em;font-weight:600;margin:0;line-height:1.15}
-.stepcol p{font-size:.92em;color:var(--ink-2);min-height:3.2em}
-.mini{font-family:var(--font-ui);font-size:.8em;background:var(--ol-bg);color:var(--ol-ink);border:1px solid var(--ol-line);border-radius:8px;padding:.9em 1em;box-shadow:0 8px 24px rgba(0,0,0,.09);display:grid;gap:.7em;align-content:start;min-height:12.5em}
-.menu{display:grid;border:1px solid var(--ol-line);border-radius:6px;padding:.35em;background:var(--ol-bg)}
-.menu div{padding:.45em .8em;border-radius:4px;display:flex;align-items:center;gap:.5em}
-.menu .on{background:var(--ol-sel);font-weight:600}
-.circ{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border:1.5px solid currentColor;border-radius:50%;font-size:.85em}
-@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{display:none}.stepcol p{min-height:0}}
+.agenda { display: flex; flex-direction: column; gap: 48px; }
+.row { display: flex; gap: 48px; align-items: baseline; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 600; color: #1C6F69; width: 110px; line-height: 1; }
+.row h3 { font-size: 44px; margin: 0 0 8px; }
+.row p { font-size: 28px; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; line-height: 1.25; color: #14213D; font-weight: 500; margin: 0 0 40px; }
+.note { font-size: 28px; color: #1C6F69; font-weight: 600; }
+
+.pet { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.pet h2 { margin: 0 0 40px; }
+.plain { font-size: 34px; line-height: 1.4; color: #14213D; margin: 0 0 40px; }
+.analogy { background: #E3EFEE; border-radius: 12px; padding: 32px 40px; }
+.analogy p { font-size: 28px; }
+.stack { display: flex; flex-direction: column; gap: 32px; }
+
+.lede { font-size: 30px; margin: -24px 0 48px; color: #3A4658; width: 1500px; }
+.scale { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; color: #3A4658; margin: 0 0 12px; }
+.spectrum { display: flex; gap: 16px; margin: 0 0 48px; }
+.step { flex: 1; border-radius: 12px; padding: 28px 32px; }
+.step h3 { font-size: 32px; margin: 0 0 8px; }
+.step p { font-size: 24px; line-height: 1.35; }
+.s1 { background: #DCE9E8; }
+.s2 { background: #B5D6D2; }
+.s3 { background: #7DBAB3; }
+.s4 { background: #1C6F69; }
+.s4 h3, .s4 p { color: #F7F5F0; }
+
+.dense h2 { margin-bottom: 32px; }
+.dense .spectrum { margin-bottom: 32px; }
+
+table { border-collapse: collapse; width: 100%; }
+th { font-size: 24px; font-weight: 600; text-align: left; color: #F7F5F0; background: #14213D; padding: 18px 20px; }
+td { font-size: 24px; line-height: 1.35; padding: 16px 20px; border-bottom: 2px solid #D5DCE0; color: #2E3A4F; }
+td.pname { font-weight: 600; color: #14213D; }
+
+.statement { font-size: 84px; line-height: 1.1; margin: 0 0 56px; width: 1500px; }
+.accent ul li { font-size: 32px; color: #14213D; }
+
+.flow { display: flex; gap: 24px; align-items: stretch; }
+.flow .card { padding: 36px 32px 20px; }
+.flow .card li { font-size: 26px; }
+.arrow { width: 40px; height: 40px; align-self: center; flex: none; }
+
+.takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 0 0 56px; }
+.takeaways .card p { font-size: 32px; line-height: 1.35; color: #F7F5F0; }
+.takeaways .card .num { font-size: 48px; color: #7FD1C7; width: auto; margin: 0 0 12px; }
+.qs { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; color: #F2B544; font-weight: 600; }
+
+.qlist { display: flex; flex-direction: column; gap: 20px; }
+.qrow { display: flex; gap: 40px; align-items: center; background: #FFFDF9; border-radius: 12px; padding: 18px 32px; }
+.qrow .q { flex: 1; font-size: 30px; color: #14213D; }
+.answer { width: 620px; flex: none; border-left: 6px solid #1C6F69; padding: 6px 0 6px 28px; }
+.answer .verdict { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #1C6F69; margin: 0 0 4px; }
+.answer .why { font-size: 24px; color: #3A4658; }
+.answer.no { border-left-color: #D98E04; }
+.answer.no .verdict { color: #8A5A00; }
+.hint { font-size: 24px; color: #3A4658; font-style: italic; margin: -16px 0 24px; }
+.dark .hint { color: #C9D3E3; }
+.card .what { font-size: 26px; line-height: 1.4; color: #14213D; margin: 0 0 18px; }
+.dark .card .what { color: #F7F5F0; }
+
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; animation: none; }
+.fragment.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.card, .step, .row, .analogy { animation: rise 0.5s ease-out both; }
+.card:nth-child(2), .step:nth-child(2), .row:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3), .step:nth-child(3), .row:nth-child(3) { animation-delay: 0.24s; }
+.card:nth-child(4), .step:nth-child(4) { animation-delay: 0.36s; }
+.card:nth-child(5) { animation-delay: 0.48s; }
+.card:nth-child(7) { animation-delay: 0.6s; }
+.fragment { animation: none; }
+
+
+html,body{margin:0;height:100%;background:#0B1324;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:not(.active){display:none}
+#stage aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px;font:14px Inter,Arial,sans-serif;color:#C9D3E3;background:rgba(11,19,36,.85);opacity:0;transition:opacity .3s}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{font:inherit;color:#F7F5F0;background:#1F2E50;border:1px solid #33456E;border-radius:6px;padding:6px 12px;cursor:pointer}
+#progress{position:fixed;left:0;top:0;height:4px;background:#F2B544;transition:width .3s}
+#notes{position:fixed;right:16px;top:16px;width:420px;max-height:70vh;overflow:auto;background:#FBFBF8;color:#14213D;font:16px/1.5 Inter,Arial,sans-serif;padding:20px 24px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+#notes.on{display:block}
+#notes h4{margin:0 0 8px;font:600 13px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1C6F69}
+@media print{#bar,#progress,#notes{display:none}#viewport{position:static;display:block}#stage{transform:none!important;box-shadow:none}#stage>section{position:relative;display:flex!important;page-break-after:always}.fragment{opacity:1!important;transform:none!important}@page{size:1920px 1080px;margin:0}}
+
 </style>
-<div class="deck">
-<header class="topbar">
-  <div class="tracker" id="tracker">
-    <button data-go="title">Start</button>
-    <button data-go="prioritize">1 · Prioritize</button>
-    <button data-go="summarize">2 · Summarize</button>
-    <button data-go="find">3 · Find what's buried</button>
-    <button data-go="rules-of-use">Rules</button>
-    <button data-go="appendix">Appendix</button>
-  </div>
-  <div class="tools">
-    <button id="btn-notes" title="Speaker notes (N)">Notes</button>
-    <button id="btn-full" title="Fullscreen (F)">Fullscreen</button>
-    <button id="btn-help" title="Keys (?)">?</button>
-  </div>
-</header>
-
-<div class="stagewrap" id="stagewrap">
-<main class="stage" id="stage" aria-live="polite">
-
-<section class="slide title-slide" id="title" data-time="0:00">
-  <header><p class="eyebrow">Legal &amp; Compliance · Team briefing · 15 minutes</p></header>
-  <div class="body" style="display:grid;align-content:center;gap:1em">
-    <h1>Using Copilot to manage your Outlook inbox</h1>
-    <p class="sub">Three jobs Copilot can do in your mailbox today: tell you what to read first, read it for you, and find what is buried. One Monday morning, shown end to end.</p>
-    <div class="meta">
-      <div><b>Audience</b>20 Legal &amp; Compliance professionals, most new to Copilot</div>
-      <div><b>Format</b>Live demo in a seeded mailbox, prompt card to take away</div>
-      <div><b>Requires</b>Microsoft 365 Copilot licence · new Outlook</div>
-    </div>
-  </div>
-  <footer><span>Internal training material · Demo mailbox contains fictional, sanitized content</span><span class="num">1 / 14</span></footer>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+<section id="cover" class="dark cover" data-transition="fade">
+<svg aria-label="Decorative concentric rings" viewBox="0 0 440 440" style="position:absolute; right:128px; top:128px; width:440px; height:440px"><circle cx="220" cy="220" r="210" fill="none" stroke="#7FD1C7" stroke-width="3" opacity="0.35"/><circle cx="220" cy="220" r="150" fill="none" stroke="#7FD1C7" stroke-width="3" opacity="0.6"/><circle cx="220" cy="220" r="90" fill="none" stroke="#F2B544" stroke-width="4"/><circle cx="220" cy="220" r="30" fill="#F2B544"/></svg>
+<p class="eyebrow">Privacy Office</p>
+<h1>Privacy Enhancing Technologies</h1>
+<p class="sub">What privacy professionals need to know, without needing to be engineers</p>
+<p class="by">December 2026</p>
+<aside>Welcome everyone. Today is about privacy enhancing technologies, or PETs. This is not an engineering session. The goal is that by the end, you can recognize the main PETs, explain them in plain language, and know which questions to ask when a project team or vendor says they use one.</aside>
 </section>
-
-<section class="slide" id="agenda" data-time="0:00 – 1:00">
-  <header><p class="eyebrow">Executive summary</p><h2>Copilot is an assistant that has read your whole inbox <span class="thin">and has no legal judgment</span></h2></header>
-  <div class="body" style="display:grid;grid-template-rows:1fr auto;gap:1.2em">
-    <div class="three">
-      <div class="card"><div class="n">1</div><h3>What do I look at first?</h3><p>Prioritize marks incoming mail High, Normal or Low and says why. Filter to High and start there.</p><div class="q">What in my inbox needs action from me today?</div></div>
-      <div class="card"><div class="n">2</div><h3>Read it for me</h3><p>Summarize a 20-message thread and the attachment inside it. Then spot-check one fact against the source.</p><div class="q">What does this attachment ask of Legal, and by when?</div></div>
-      <div class="card"><div class="n">3</div><h3>What is buried?</h3><p>Ask Copilot Chat for opinion requests you have not answered and deadlines mentioned this month.</p><div class="q">List emails where someone asked me for advice and I haven't replied.</div></div>
-    </div>
-    <div class="takeaway"><strong>The one rule</strong>Copilot sorts, summarizes and finds. You judge. Nothing it produces replaces reading the source before you rely on it or send it.</div>
-  </div>
-  <footer><span>Each job ends with a prompt you can copy from the deck or the one-page card</span><span class="num">2 / 14</span></footer>
-</section>
-
-<section class="slide" id="problem" data-time="1:00 – 2:00">
-  <header><p class="eyebrow">Why this matters here</p><h2>In a regulated function, the cost of a miss is not the email you read late. <span class="thin">It is the one you never saw.</span></h2></header>
-  <div class="body cols cols-21">
-    <div style="display:grid;gap:1em;align-content:start">
-      <p class="lead">A typical Monday for this team: regulator correspondence, redlines from outside counsel, business teams asking for a view, internal audit follow-ups, board deadlines, and the newsletters and vendor mail that sit on top of all of it.</p>
-      <ul class="clean">
-        <li><b>Requests for an opinion</b> arrive as "quick question" and look like noise.</li>
-        <li><b>Deadlines</b> live inside attachments and three-week-old threads.</li>
-        <li><b>Regulator and audit mail</b> competes for attention with everything else at 8:30 on Monday.</li>
-      </ul>
-    </div>
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="panel"><h3>What a miss looks like</h3><ul class="clean small"><li>A regulator response deadline passed because the request sat in a cc'd thread</li><li>A sanctions question answered by Treasury without Legal, because it was titled "quick question"</li><li>Board papers submitted late because the deadline was in a PDF nobody opened</li></ul></div>
-      <div class="panel"><h3>What Copilot changes</h3><p class="small">It does not reduce the volume. It changes where you look first and how fast you understand what you are looking at.</p></div>
-    </div>
-  </div>
-  <footer><span>Examples are illustrative and fictional</span><span class="num">3 / 14</span></footer>
-</section>
-
-<section class="slide" id="prioritize" data-time="2:00 – 5:00">
-  <header><p class="eyebrow">Job 1 · What do I look at first?</p><h2>Prioritize marks each new email High, Normal or Low as it arrives, <span class="thin">and tells you why</span></h2></header>
-  <div class="body" style="display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.2em;min-height:0">
-    <div style="display:grid;gap:.6em;min-height:0;grid-template-rows:auto 1fr auto">
-      <div class="legend">
-        <button class="btn" id="pri-toggle">Prioritize by Copilot: <b>Off</b></button>
-        <button class="btn" id="pri-filter" disabled>Filter: All mail</button>
-        <span><span class="pri hi" style="font-size:.9em">↑</span> High priority</span>
-        <span><span class="pri lo" style="font-size:.9em">↓</span> Low (optional)</span>
-      </div>
-      <div class="ol" id="inbox" style="min-height:0">
-        <div class="ol-top"><span class="brand">Outlook</span><span class="search">Search</span><span class="ol-cp"><span class="sp">✦</span> Copilot <span class="caret">▾</span></span></div>
-        <div class="ol-main">
-          <div class="ol-nav"><div>Favourites</div><div class="on">Inbox</div><div>Sent</div><div>Drafts</div><div>Archive</div><div>Deleted</div></div>
-          <div class="ol-list"><div class="tabs"><b>Focused</b><span>Other</span><span class="filter" id="inbox-filter-label">Filter ▾</span></div><div class="msgs" id="inbox-msgs"></div></div>
-          <div class="ol-read" id="inbox-read"></div>
-        </div>
-      </div>
-      <p class="illus"><span class="tag">Recreated screen</span> Layout follows the new Outlook; mailbox content is fictional. Press the toggle, then Filter, then open the regulator email.</p>
-    </div>
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="step"><div class="n">1</div><div><b>Turn it on once.</b> Arrow next to the Copilot button, then <b>Prioritize</b>. Copilot asks for at least one rule, such as <i>It's from a regulator</i>.</div></div>
-      <div class="step"><div class="n">2</div><div><b>Read the reason, not just the arrow.</b> The preview line becomes a one-line summary; the reading pane explains the ranking.</div></div>
-      <div class="step"><div class="n">3</div><div><b>Filter to High.</b> Filter or sort at the top of the message list. Nothing moves; the inbox is only re-marked.</div></div>
-      <div class="takeaway"><strong>Say this out loud</strong>It is a first pass, not a filter. Nothing disappears. It tells you where to look first.</div>
-    </div>
-  </div>
-  <footer><span class="src">Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox">Prioritize my inbox</a> (updated Jan 2026)</span><span class="num">4 / 14</span></footer>
-</section>
-<section class="slide" id="prioritize-screens" data-time="(within 2:00 – 5:00)">
-  <header><p class="eyebrow">Job 1 · Where it lives in Outlook</p><h2>Prioritize lives in three places: <span class="thin">the menu, the email, the filter</span></h2></header>
-  <div class="body" style="display:grid;align-content:center">
-    <div class="flow">
-      <div class="stepcol">
-        <h3>Turn it on</h3>
-        <p>The arrow beside the Copilot button, top right. Prioritize is the last item.</p>
-        <div class="mini">
-          <div style="display:flex;justify-content:flex-end"><span class="ol-cp"><span class="sp">✦</span> Copilot <span class="caret">▾</span></span></div>
-          <div class="menu"><div>Summarize</div><div>Summarize and Reply</div><div>List email takeaways</div><div class="on"><span class="circ">↑</span>Prioritize</div></div>
-        </div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="stepcol">
-        <h3>Read the reason</h3>
-        <p>Open a marked email. Copilot says why it ranked it, above the message.</p>
-        <div class="mini">
-          <div style="font-weight:600;font-size:1.05em"><span class="pri hi">↑</span> Information request REF 26/0417</div>
-          <div style="color:var(--ol-muted)">Supervision Team · Mon 08:12</div>
-          <div class="cpbox"><div class="h"><span class="sp">✦</span> Why this is high priority</div>From an external regulator, asks Legal for documents, response due 13 November.</div>
-        </div>
-      </div>
-      <div class="arrow">→</div>
-      <div class="stepcol">
-        <h3>Filter to High</h3>
-        <p>Filter the message list. Nothing moves; the inbox is only marked.</p>
-        <div class="mini">
-          <div style="display:flex;justify-content:space-between;color:var(--ol-muted)"><span>Inbox</span><span style="color:var(--ol-blue);font-weight:600">Filter ▾</span></div>
-          <div class="menu"><div>All</div><div>Unread</div><div>Flagged</div><div class="on"><span class="pri hi" style="font-size:.85em">↑</span>High priority</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer><span class="src">Screens recreated from this firm's Outlook build and Microsoft's documentation: <a href="https://support.microsoft.com/en-us/outlook/media/outlook-copilot-menu.jpg">menu</a> · <a href="https://support.microsoft.com/en-us/outlook/media/outlook-copilot-prioritize-my-email.png">reading pane</a> · <a href="https://support.microsoft.com/en-us/outlook/media/outlook-filter-by-high-priority.png">filter</a></span><span class="num">5 / 14</span></footer>
-</section>
-
-<section class="slide" id="rules" data-time="(within 2:00 – 5:00)">
-  <header><p class="eyebrow">Job 1 · Teach it what matters</p><h2>Teach Copilot what "important" means in Legal &amp; Compliance <span class="thin">before you rely on its ranking</span></h2></header>
-  <div class="body cols cols-12">
-    <div style="display:grid;gap:.6em;align-content:start">
-      <div class="settings"><div class="side"><div>Accounts</div><div>General</div><div>Mail</div><div>Calendar</div><div class="on">Copilot</div><div>Groups</div></div>
-        <div class="pane"><h5>Prioritize</h5>
-          <div class="toggle"><span class="sw"></span><span>Prioritize my inbox with Copilot</span></div>
-          <div class="toggle"><span class="sw off"></span><span>Mark low priority emails with a down arrow</span></div>
-          <div style="font-weight:600;margin-top:.3em">Treat as high priority</div>
-          <div class="rule-in"><span>It's from a regulator or supervisory authority</span><span class="x">✕</span></div>
-          <div class="rule-in"><span>It asks for a legal opinion, advice or sign-off</span><span class="x">✕</span></div>
-          <div class="rule-in"><span>It mentions a deadline, due date or response date</span><span class="x">✕</span></div>
-          <div class="rule-in" style="color:var(--ol-muted)">Add a rule…</div>
-        </div></div>
-      <p class="illus src"><span class="tag">Recreated</span> Settings › Copilot › Prioritize. <a href="https://support.microsoft.com/en-us/outlook/media/outlook-copilot-teach-it-to-prioritize.png">Microsoft's screenshot ↗</a></p>
-    </div>
-    <div style="display:grid;gap:.9em;align-content:start">
-      <div class="step"><div class="n">1</div><div><b>Open Settings › Copilot › Prioritize.</b> Copilot starts with its own rules; yours sit on top of them.</div></div>
-      <div class="step"><div class="n">2</div><div><b>Write rules as phrases, not keywords.</b> "It's from…", "mentions…", "contains…" work; a single word like "deadline" works less well.</div></div>
-      <div class="step"><div class="n">3</div><div><b>Expect it to apply to new mail only.</b> Copilot does not go back and re-rank what is already in the inbox, even after you change a rule.</div></div>
-      <div class="panel"><h3>Optional</h3><p class="small">Turn on the down arrow for low priority mail in the same settings pane. It is off by default and is the quickest way to see newsletters and vendor mail sink.</p></div>
-      <p class="muted small">The eight starting rules for this team are on the next slide, ready to copy.</p>
-    </div>
-  </div>
-  <footer><span class="src">Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox">Prioritize my inbox</a>, "Teaching Copilot how you'd like mail to be prioritized"</span><span class="num">6 / 14</span></footer>
-</section>
-
-<section class="slide" id="rules-list" data-time="(within 2:00 – 5:00)">
-  <header><p class="eyebrow">Job 1 · The prioritization list</p><h2>Eight starting rules for this team, <span class="thin">ready to paste into Settings</span></h2></header>
-  <div class="body cols cols-2" style="font-size:.98em;align-content:start">
-    <div style="display:grid;gap:.5em;align-content:start">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.6em"><b>Treat as high priority</b><button class="btn" id="rules-copy-all">Copy all eight</button></div>
-      <div class="rules" id="rules-list-hi">
-        <div class="rule"><code>It's from a regulator or supervisory authority</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It's from external counsel or a law firm</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It asks for a legal opinion, advice or sign-off</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It mentions a deadline, due date or response date</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It's about an information request, investigation, subpoena or enforcement</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It mentions sanctions, bribery, whistleblowing or a data breach</code><button class="copy">Copy</button></div>
-      </div>
-    </div>
-    <div style="display:grid;gap:.5em;align-content:start">
-      <div style="display:flex;align-items:center;min-height:2.1em"><b>Mark as low priority</b></div>
-      <div class="rules" id="rules-list-lo">
-        <div class="rule"><code>It's a newsletter or legal news digest</code><button class="copy">Copy</button></div>
-        <div class="rule"><code>It's a vendor webinar, event or marketing email</code><button class="copy">Copy</button></div>
-      </div>
-      <div class="panel" style="margin-top:.6em"><h3>Tune after one week</h3><ul class="clean small"><li>Filter to High and read the reasons: which rule fired, and was it right?</li><li>Add a rule for any sender or matter you had to hunt for</li><li>Delete a rule that keeps firing on noise; "mentions a deadline" is the usual suspect</li></ul></div>
-      <div class="panel"><h3>Wording note</h3><p class="small">Name your real regulators, law firms and systems in the rules ("It's an automatic notification from [matter system]"). Specific phrases rank better than general ones.</p></div>
-    </div>
-  </div>
-  <footer><span class="src">Rule style follows Microsoft's guidance in <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox">Prioritize my inbox</a>; wording adapted for this team</span><span class="num">7 / 14</span></footer>
-</section>
-
-<section class="slide" id="limits" data-time="(within 2:00 – 5:00)">
-  <header><p class="eyebrow">Job 1 · Limits</p><h2>Copilot ranks by signals, not by legal risk. <span class="thin">Plant one it gets wrong and let the room find it.</span></h2></header>
-  <div class="body cols cols-2">
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="ol" style="font-size:.74em"><div class="ol-read">
-        <h4>Quick question</h4>
-        <div class="meta">Dana Okafor, Treasury · Mon 08:41 · to you</div>
-        <div class="cpbox" style="opacity:.75"><div class="h"><span class="sp">✦</span> Normal priority</div>Internal message, no deadline stated, short request from a colleague.</div>
-        <div class="body">Hi, can we settle the Astoria Holdings invoice through their new entity in Dubai instead? Finance wants to release by 3pm. Thanks!</div>
-      </div></div>
-      <div class="callout hi"><b>What the lawyer sees:</b> a change of counterparty to a new entity in a different jurisdiction, same day, no screening mentioned. This is a sanctions and KYC question, and Copilot ranked it level with the HR policy refresh.</div>
-    </div>
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="panel"><h3>What Prioritize does not do</h3><ul class="clean small">
-        <li>Rank mail that arrived before you switched it on; changing rules later does not re-rank old mail</li>
-        <li>Look outside the main Inbox: rules that move mail to subfolders bypass it; shared mailboxes are not evaluated</li>
-        <li>Evaluate meeting mail, out-of-office replies, mail the sender marked low importance, mail to yourself, encrypted mail it cannot read</li>
-        <li>Replace Focused/Other; it adds a marker on top</li>
-      </ul></div>
-      <div class="panel"><h3>Availability</h3><p class="small">Needs a Microsoft 365 Copilot licence, is rolling out gradually, and supports major languages first. Check it works in your tenant the week before.</p></div>
-      </div>
-  </div>
-  <footer><span class="src">Exclusions per Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox">Prioritize my inbox</a></span><span class="num">8 / 14</span></footer>
-</section>
-
-<section class="slide" id="summarize" data-time="5:00 – 9:00">
-  <header><p class="eyebrow">Job 2 · Read it for me</p><h2>Summarize the thread, then the attachment, <span class="thin">then check one fact against the source</span></h2></header>
-  <div class="body" style="display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.2em;min-height:0">
-    <div style="display:grid;gap:.6em;min-height:0;grid-template-rows:auto 1fr auto">
-      <div class="legend">
-        <button class="btn primary" id="sum-thread">✦ Summary by Copilot</button>
-        <button class="btn" id="sum-file" disabled>✦ Summarize a file</button>
-        <button class="btn" id="sum-check" disabled>Spot-check the date</button>
-      </div>
-      <div class="ol" style="min-height:0"><div class="ol-read" id="sum-pane">
-        <h4><span class="pri hi">↑</span> RE: Information request REF 26/0417 · response due 13 November</h4>
-        <div class="meta">Supervision Team, Hartwell &amp; Co, Priya Nair, you · 14 messages · last reply Mon 08:12</div>
-        <div id="sum-out"></div>
-        <div><span class="att">📄 Information_Request_26-0417.pdf · 6 pages</span></div>
-        <div id="file-out"></div>
-        <div class="body" id="sum-src">Dear Counsel,<br>Further to our supervisory review of 22 October, we request the documents listed in the attached schedule. Please provide items 1 to 7 by <span id="src-date">13 November 2026</span>, or confirm in writing by 9 November if any item cannot be produced…</div>
-      </div></div>
-      <p class="illus"><span class="tag">Recreated screen</span> Thread and letter are fictional. Press the three buttons in order.</p>
-    </div>
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="step"><div class="n">1</div><div><b>Summarize</b> is in the Copilot menu (arrow, top right) and as <b>Summary by Copilot</b> at the top of a thread. The numbered citations jump to the supporting message. <b>List email takeaways</b>, in the same menu, gives the asks and actions as bullets; use it when the question is "what does this want from Legal?"</div></div>
-      <div class="step"><div class="n">2</div><div><b>Summarize a file</b> works on PDF, Word and PowerPoint attachments in the new Outlook. Ask for obligations, dates and open questions.</div></div>
-      <div class="step"><div class="n">3</div><div><b>Spot-check</b> one fact against the document, every time, in front of the room. The habit matters more than the feature.</div></div>
-      <div class="prompt"><span>What does this attachment ask of Legal, and what are the deadlines? List every obligation, date and open question.</span><button class="copy">Copy</button></div>
-      </div>
-  </div>
-  <footer><span class="src">Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook">Summarize an email thread with Copilot in Outlook</a> (updated Apr 2026)</span><span class="num">9 / 14</span></footer>
-</section>
-<section class="slide" id="find" data-time="9:00 – 13:00">
-  <header><p class="eyebrow">Job 3 · What is buried?</p><h2>Ask Copilot Chat two questions every Monday: <span class="thin">who is waiting on me, and what is due</span></h2></header>
-  <div class="body" style="display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.2em;min-height:0">
-    <div style="display:grid;gap:.6em;min-height:0;grid-template-rows:auto 1fr auto">
-      <div class="legend">
-        <button class="btn primary" id="chat-q1">Run prompt 1 · Outstanding requests</button>
-        <button class="btn" id="chat-q2">Run prompt 2 · Deadlines this month</button>
-        <button class="btn" id="chat-reset">Clear</button>
-      </div>
-      <div class="chat" style="min-height:0"><div class="head"><span style="color:var(--ol-blue)">✦</span> Copilot</div>
-        <div class="log" id="chat-log"><div class="a">Ask me about your inbox and calendar. I only see mail in your own mailbox.</div></div>
-        <div class="in"><span class="box" id="chat-box">Ask a question or make a request…</span><span style="color:var(--ol-blue);font-weight:700">➤</span></div>
-      </div>
-      <p class="illus"><span class="tag">Recreated screen</span> Copilot Chat opens beside Outlook from the Copilot button. Results shown are fictional.</p>
-    </div>
-    <div style="display:grid;gap:.7em;align-content:start">
-      <div class="prompt"><span>List emails from the last two weeks where someone asked me for an opinion or advice and I haven't replied.</span><button class="copy">Copy</button></div>
-      <div class="prompt"><span>Which deadlines or deliverables are mentioned in my emails this month? Show sender, item, date.</span><button class="copy">Copy</button></div>
-      <div class="panel"><h3>Then act on it</h3><p class="small">Copilot can flag, pin or archive the emails it found when you ask in plain English ("flag all of these"). Paste the table into your matter tracker or To Do.</p></div>
-      <div class="callout"><b>Caveat to say out loud:</b> it is a net, not a ledger. It only sees your mailbox, and it will miss a deadline written as "by the end of next week".</div>
-    </div>
-  </div>
-  <footer><span class="src">Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook">Chat with Copilot in Outlook</a> and <a href="https://support.microsoft.com/en-US/Outlook/triage-email-with-microsoft-365-copilot-in-outlook">Triage email with Copilot</a> (triage commands: English only)</span><span class="num">10 / 14</span></footer>
-</section>
-
-<section class="slide" id="rules-of-use" data-time="13:00 – 14:00">
-  <header><p class="eyebrow">Rules for this group</p><h2>Three things to know before you trust it with privileged material</h2></header>
-  <div class="body" style="display:grid;grid-template-rows:1fr auto;gap:1em">
-    <div class="three">
-      <div class="card"><div class="n">1</div><h3>It stays inside the boundary</h3><p>Copilot in Outlook works on mail you already have access to, inside the firm's Microsoft 365 tenant. It does not give you access to anything new, and it does not train on your mail.</p></div>
-      <div class="card"><div class="n">2</div><h3>A summary is not the document</h3><p>Summaries and drafts are your work product once you use them. Read the source before you rely on a date, an obligation or a quotation. Review every draft before it leaves.</p></div>
-      <div class="card"><div class="n">3</div><h3>Prompts and answers are records</h3><p>Copilot interactions are stored in your mailbox and fall under the same retention and eDiscovery policies as email. Write prompts the way you write email.</p></div>
-    </div>
-    <div class="takeaway"><strong>What it does not replace</strong>Legal judgment, approvals, privilege decisions and record-keeping obligations. Copilot shortens the reading; it does not shorten the thinking.</div>
-  </div>
-  <footer><span>Confirm points 1 and 3 with IT and Information Governance for your tenant's configuration before presenting</span><span class="num">11 / 14</span></footer>
-</section>
-
-<section class="slide" id="discoverable" data-time="(within 13:00 – 14:00)">
-  <header><p class="eyebrow">Rules for this group · Discoverability</p><h2>Your Copilot chat is a document, <span class="thin">and documents get produced</span></h2></header>
-  <div class="body cols cols-12">
-    <div style="display:grid;gap:.6em;align-content:start">
-      <div class="panel"><h3>How the record is created</h3>
-        <div style="display:grid;gap:.45em;font-size:.9em">
-          <div class="step"><div class="n">1</div><div>You type a prompt in Copilot Chat; Copilot answers.</div></div>
-          <div class="step"><div class="n">2</div><div>Both are copied into a hidden folder in your own Exchange mailbox. You cannot see the folder; the organization can.</div></div>
-          <div class="step"><div class="n">3</div><div>Retention policies, litigation holds and eDiscovery holds apply to that folder exactly as they do to email.</div></div>
-          <div class="step"><div class="n">4</div><div>Purview eDiscovery can search, collect and export it. "Delete" in the app moves the chat to a holds folder; it does not remove the retained copy.</div></div>
-        </div></div>
-      <div class="callout"><b>What is captured varies by tenant.</b> Microsoft documents this for Copilot Chat; confirm with IT and Information Governance which in-app actions (summaries, drafts) your tenant retains, and for how long.</div>
-    </div>
-    <div style="display:grid;gap:.6em;align-content:start">
-      <div class="panel"><h3>Why it reaches a courtroom or a regulator</h3><ul class="clean small">
-        <li><b>Discovery rules reach electronic data.</b> In Canadian civil procedure a "document" includes data and information in electronic form, and every relevant document in a party's possession, control or power must be disclosed unless privileged (for example Ontario Rule 30). Other common-law jurisdictions have equivalents.</li>
-        <li><b>Regulators have their own powers.</b> An information request like the one in today's demo can reach stored Copilot interactions as readily as it reaches email.</li>
-        <li><b>A hold freezes it.</b> Once litigation or an investigation is reasonably anticipated, the retained copy is preserved whatever you do in the app.</li>
-        <li><b>Privilege is claimed, not automatic.</b> A prompt that reflects legal advice may be privileged, but each item is reviewed on its own. Prompts that mix advice with business chatter, or that read as venting, weaken the claim.</li>
-      </ul></div>
-      <div class="takeaway"><strong>Working rule</strong>Write every prompt as if opposing counsel will read it aloud. Keep privileged work in privileged channels, label it, and never paste advice into a prompt that also carries business talk.</div>
-    </div>
-  </div>
-  <footer><span class="src">Microsoft Learn, <a href="https://learn.microsoft.com/purview/retention-policies-copilot">Learn about retention for Copilot</a>; discovery points are general and should be confirmed with litigation counsel for your jurisdiction</span><span class="num">12 / 14</span></footer>
-</section>
-
-<section class="slide" id="start" data-time="14:00 – 15:00 + Q&amp;A">
-  <header><p class="eyebrow">Start this week</p><h2>One habit, five prompts, <span class="thin">and a person to ask</span></h2></header>
-  <div class="body cols cols-12">
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="panel"><h3>The habit</h3><p>Before you read anything on Monday, filter to High priority and run prompt 1. Ten minutes, then read as normal.</p></div>
-      <div class="panel"><h3>Who to ask</h3><p class="small">Name the two or three daily Copilot users in the room as go-to helpers. Pair each with a newcomer for the first two weeks.</p></div>
-      <div class="panel"><h3>Set-up checklist (5 minutes)</h3><ul class="clean small"><li>Copilot button → Prioritize → add the first rule</li><li>Settings › Copilot › Prioritize → paste the rule list</li><li>Wait for new mail; old mail will not be ranked</li></ul></div>
-    </div>
-    <div style="display:grid;gap:.5em;align-content:start">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.6em"><b>Prompt card</b><button class="btn" id="prompts-copy-all">Copy all prompts</button></div>
-      <div id="prompt-card" style="display:grid;gap:.45em">
-        <div class="prompt"><span>What in my inbox needs action from me today?</span><button class="copy">Copy</button></div>
-        <div class="prompt"><span>Summarize this thread: what is being asked of Legal, by whom, and by when?</span><button class="copy">Copy</button></div>
-        <div class="prompt"><span>What does this attachment ask of Legal, and what are the deadlines? List every obligation, date and open question.</span><button class="copy">Copy</button></div>
-        <div class="prompt"><span>List emails from the last two weeks where someone asked me for an opinion or advice and I haven't replied.</span><button class="copy">Copy</button></div>
-        <div class="prompt"><span>Which deadlines or deliverables are mentioned in my emails this month? Show sender, item, date.</span><button class="copy">Copy</button></div>
-      </div>
-    </div>
-  </div>
-  <footer><span>Print the prompt card one per person; leave each prompt on screen long enough to photograph</span><span class="num">13 / 14</span></footer>
-</section>
-
-<section class="slide" id="appendix" data-time="Before the session">
-  <header><p class="eyebrow">Appendix · Presenter readiness</p><h2>Check these in your own tenant the week before <span class="thin">(ticks save on this device only)</span></h2></header>
-  <div class="body cols cols-2">
-    <div class="checklist" id="readiness">
-      <label><input type="checkbox" id="rd1"><span><b>Prioritize</b> appears under the Copilot menu for the demo account, and new test mail is being ranked</span></label>
-      <label><input type="checkbox" id="rd2"><span><b>Summary by Copilot</b> and <b>Summarize a file</b> both work on a thread with a PDF attached</span></label>
-      <label><input type="checkbox" id="rd3"><span><b>Copilot Chat</b> answers the two "what is buried" prompts with a table in the demo mailbox</span></label>
-      <label><input type="checkbox" id="rd4"><span>Demo mailbox seeded with 12 to 20 sanitized emails, including the planted "quick question"</span></label>
-      <label><input type="checkbox" id="rd5"><span>Prioritize switched on <i>before</i> the seed mail was sent (older mail is never ranked)</span></label>
-      <label><input type="checkbox" id="rd6"><span>IT and Information Governance have confirmed the tenant boundary and retention statements on slide 10</span></label>
-      <label><input type="checkbox" id="rd7"><span>Prompt card printed; helpers in the room named</span></label>
-      <label><input type="checkbox" id="rd8"><span>A "what went wrong" line ready: a failed demo recovered calmly teaches more than a flawless one</span></label>
-    </div>
-    <div style="display:grid;gap:.8em;align-content:start">
-      <div class="panel src"><h3>Sources</h3><ul class="clean small">
-        <li><a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/prioritize-my-inbox">Prioritize my inbox</a>, Microsoft Support, updated January 2026</li>
-        <li><a href="https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook">Summarize an email thread with Copilot in Outlook</a>, Microsoft Support, updated April 2026</li>
-        <li><a href="https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook">Chat with Copilot in Outlook</a>, Microsoft Support, updated January 2026</li>
-        <li><a href="https://support.microsoft.com/en-US/Outlook/triage-email-with-microsoft-365-copilot-in-outlook">Triage email with Microsoft 365 Copilot in Outlook</a>, Microsoft Support</li>
-        <li><a href="https://support.microsoft.com/outlook/frequently-asked-questions-about-copilot-in-outlook">Frequently asked questions about Copilot in Outlook</a>, Microsoft Support, February 2026</li>
-      </ul></div>
-      <div class="panel"><h3>Known changes</h3><p class="small">The separate mobile "Priority view" was withdrawn in February 2026; the High-priority markers and reasoning still appear on phones. Feature names and menus move; re-check the week before.</p></div>
-    </div>
-  </div>
-  <footer><span>Deck navigation: arrow keys or space · N notes · F fullscreen · ? help</span><span class="num">14 / 14</span></footer>
-</section>
-
-</main>
-<aside class="notes" id="notes" hidden><h4>Speaker notes</h4><div id="notes-body"></div></aside>
+<section id="warm-up" class="alt dense">
+<p class="eyebrow">Warm-up · Hands up</p>
+<h2>True or false?</h2>
+<p class="hint">Raise a hand for “true.” Click to reveal each answer.</p>
+<div class="qlist">
+<div class="qrow"><p class="q">Pseudonymized data is no longer personal information.</p><div class="answer no fragment"><p class="verdict">False</p><p class="why">Whoever holds the key can re-identify it.</p></div></div>
+<div class="qrow"><p class="q">Synthetic data is automatically anonymous.</p><div class="answer no fragment"><p class="verdict">False</p><p class="why">Generators can memorize and leak real records.</p></div></div>
+<div class="qrow"><p class="q">Some PETs can protect data while it’s being used.</p><div class="answer fragment"><p class="verdict">True</p><p class="why">That’s what “encryption in use” does.</p></div></div>
 </div>
-
-<footer class="bar">
-  <button id="prev" aria-label="Previous slide">‹ Prev</button>
-  <span class="counter" id="counter">1 / 12</span>
-  <button id="next" aria-label="Next slide">Next ›</button>
-  <div class="prog"><i id="prog"></i></div>
-  <span class="hint">← → space · N notes · F fullscreen · ? keys</span>
-</footer>
+<aside>Start with a show of hands to get people engaged. Read each statement, ask for hands up for true, then click to reveal. Statement one: false. Pseudonymized data is still personal information under PIPEDA and Law 25, because the key can reverse it. Statement two: false. Synthetic data needs its own risk assessment, because the model that generates it can memorize unusual real records. Statement three: true. Techniques like homomorphic encryption and secure multi-party computation let systems work on data nobody can see. We’ll come back to all three.</aside>
+</section>
+<section id="what-is">
+<p class="eyebrow">The basics</p>
+<h2>What is a PET?</h2>
+<div class="split">
+<div>
+<p class="big">Tools and techniques that let us get value from personal information while exposing less of it.</p>
+<p class="note">Think of PETs as data minimization, built into the technology.</p>
 </div>
-
-<div class="help" id="help" hidden><div class="card"><h3>Keys</h3><dl>
-  <dt>→ / space</dt><dd>Next slide</dd><dt>←</dt><dd>Previous slide</dd><dt>Home / End</dt><dd>First / last slide</dd>
-  <dt>N</dt><dd>Speaker notes with timings</dd><dt>F</dt><dd>Fullscreen (desktop browsers)</dd><dt>?</dt><dd>This panel</dd><dt>Esc</dt><dd>Close</dd>
-</dl><p style="margin:12px 0 0"><button class="btn" id="help-close">Close</button></p></div></div>
+<div class="stack">
+<div class="card fragment"><p class="tag">Traditional security</p><ul><li>Keeps outsiders out.</li><li>Protects data at rest and in transit.</li></ul></div>
+<div class="card fragment"><p class="tag">PETs</p><ul><li>Limit what even authorized users, partners and models can learn.</li><li>Protect data while it’s being used.</li></ul></div>
+</div>
+</div>
+<aside>Before clicking, ask the room: how is a PET different from the security controls we already have? Take a couple of answers, then reveal. Encryption and access controls keep outsiders out. PETs go further. They limit what even authorized insiders, partners and AI models can learn about any one person. Why now: the business wants more analytics and AI, we share data across the insurance value chain, and the legal bar is rising with Québec’s anonymization regulation and Bill C-36, which is before Parliament.</aside>
+</section>
+<section id="families" class="dark" data-transition="fade">
+<p class="eyebrow">The landscape</p>
+<h2>Four families of PETs</h2>
+<div class="cards">
+<div class="card fragment"><p class="tag">Disguise the data</p><p class="what">Replace or strip out identifiers.</p><p class="members">Pseudonymization<br>Tokenization<br>De-identification<br>Anonymization</p><p class="ask">“Can we hide who this is?”</p></div>
+<div class="card fragment"><p class="tag">Add noise or fake it</p><p class="what">Blur the results, or generate look-alike data.</p><p class="members">Differential privacy<br>Synthetic data</p><p class="ask">“Can we keep the pattern but lose the person?”</p></div>
+<div class="card fragment"><p class="tag">Move the analysis</p><p class="what">Train where the data lives; share only what was learned.</p><p class="members">Federated learning<br>Federated analytics</p><p class="ask">“Can we learn without pooling the data?”</p></div>
+<div class="card fragment"><p class="tag">Compute on hidden data</p><p class="what">Work on data that stays encrypted or sealed.</p><p class="members">Homomorphic encryption<br>Multi-party computation<br>Trusted execution</p><p class="ask">“Can we use it without seeing it?”</p></div>
+</div>
+<aside>Reveal one family per click. Disguise the data: pseudonymization and tokenization swap identifiers for codes, like a coat-check ticket. It’s still personal information, so protect the key. Add noise or fake it: differential privacy is like a slightly blurred crowd photo. You can count the crowd but not pick out a face. Synthetic data is like a flight simulator with no passengers, but it can leak real outliers. Move the analysis: federated learning is a travelling teacher. Only the lesson notes go back to head office, for example insurers jointly training a fraud model without pooling claims files. Compute on hidden data: for example, two insurers spot duplicate claims without revealing customer lists. These are powerful but slower, costlier and newer.</aside>
+</section>
+<section id="deidentification" class="alt dense">
+<p class="eyebrow">Disguise the data</p>
+<h2>De-identification vs. anonymization</h2>
+<div class="scale"><span>More identifiable</span><span>Less identifiable</span></div>
+<div class="spectrum">
+<div class="step s1"><h3>Identified</h3><p>Name, policy number, address in the clear.</p></div>
+<div class="step s2"><h3>Pseudonymized</h3><p>Identifiers replaced; a key can reverse it.</p></div>
+<div class="step s3"><h3>De-identified</h3><p>Can’t identify directly; indirect risk remains.</p></div>
+<div class="step s4"><h3>Anonymized</h3><p>Irreversibly can’t identify anyone.</p></div>
+</div>
+<div class="cards">
+<div class="card fragment"><p class="tag">Law 25 (Québec)</p><ul><li>Anonymized means irreversibly no longer identifying, directly or indirectly.</li><li>The anonymization regulation (in force May 30, 2024) requires a re-identification risk analysis.</li><li>Anonymizations must be logged in a register.</li></ul></div>
+<div class="card fragment"><p class="tag">PIPEDA and federal reform</p><ul><li>PIPEDA doesn’t define anonymized data.</li><li>Information is personal if there’s a serious possibility of identifying someone.</li><li>Bill C-36 (tabled June 15, 2026) is before Parliament; watch its de-identification rules.</li></ul></div>
+</div>
+<aside>Think of identifiability as a spectrum. Pseudonymized and de-identified data still carry risk and remain personal information. Anonymization is the far end, and under Law 25 it is a demanding legal test. The information must irreversibly no longer allow the person to be identified, directly or indirectly. The Quebec anonymization regulation, in force since May 30, 2024, requires a re-identification risk analysis, and the register obligation applied from January 1, 2025. Federally, PIPEDA has no definition, and the test is whether there’s a serious possibility of identification. Bill C-36 is before Parliament, so we should watch how it treats de-identified and anonymized data.</aside>
+</section>
+<section id="quiz" class="alt dense" data-transition="fade">
+<p class="eyebrow">Your turn · Scenario quiz</p>
+<h2>Which PET fits?</h2>
+<p class="hint">Call out your answer, then click to reveal.</p>
+<div class="qlist">
+<div class="qrow"><p class="q">Test a new claims system with realistic data, but no real customer records.</p><div class="answer fragment"><p class="verdict">Synthetic data</p><p class="why">Realistic, with no real customers in it.</p></div></div>
+<div class="qrow"><p class="q">Share regional claim-frequency statistics with a reinsurer.</p><div class="answer fragment"><p class="verdict">Differential privacy</p><p class="why">Trends stay useful; individuals stay hidden.</p></div></div>
+<div class="qrow"><p class="q">Spot duplicate claims across two insurers without swapping customer lists.</p><div class="answer fragment"><p class="verdict">Multi-party computation</p><p class="why">A joint answer, without sharing inputs.</p></div></div>
+<div class="qrow"><p class="q">Let analysts study claims without seeing who the customers are.</p><div class="answer fragment"><p class="verdict">Pseudonymization</p><p class="why">Still personal info, so protect the key.</p></div></div>
+</div>
+<aside>Read each scenario and let the room call out answers before you click. More than one PET can sometimes work, and that’s a good discussion point. Scenario one: synthetic data, but ask how it was generated and tested for leakage. Scenario two: differential privacy, where someone has to set the privacy budget, trading accuracy for privacy. Scenario three: secure multi-party computation, specifically private set intersection. Scenario four: pseudonymization or tokenization, with the token vault limited to a small, logged group.</aside>
+</section>
+<section id="real-world" class="dark" style="padding:128px 128px 160px">
+<p class="eyebrow">Real-world cases · Guess the PET, then click</p>
+<h2 style="margin-bottom:40px">PETs in the real world</h2>
+<div class="cards">
+<div class="card"><p class="tag">Government · U.S.</p><h3 style="font-size:30px">U.S. Census Bureau</h3><p class="what">Publish detailed census statistics without exposing any household.</p><div class="answer fragment" style="width:auto"><p class="verdict">Differential privacy</p><p class="why">Noise added to published tables; state totals left unaltered.</p></div></div>
+<div class="card"><p class="tag">Employers · Boston</p><h3 style="font-size:30px">Boston Women’s Workforce Council</h3><p class="what">Measure the wage gap using real payroll data from many employers.</p><div class="answer fragment" style="width:auto"><p class="verdict">Multi-party computation</p><p class="why">Built by Boston University; only aggregates are revealed.</p></div></div>
+<div class="card"><p class="tag">Insurance</p><h3 style="font-size:30px">IntellectEU ClaimShare</h3><p class="what">Detect insurance fraud by comparing claims across insurers.</p><div class="answer fragment" style="width:auto"><p class="verdict">Trusted execution</p><p class="why">Intel SGX secure enclaves keep each insurer’s data sealed.</p></div></div>
+<div class="card"><p class="tag">Government · Canada</p><h3 style="font-size:30px">Statistics Canada</h3><p class="what">Share sensitive utility energy data more fully than aggregates allow.</p><div class="answer fragment" style="width:auto"><p class="verdict">Synthetic data</p><p class="why">Explored with Natural Resources Canada; still in research.</p></div></div>
+</div>
+<p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#C9D3E3">Sources: U.S. Census Bureau; Boston Women’s Workforce Council and Boston University; Intel newsroom; Statistics Canada Symposium 2024 proceedings.</p>
+<aside>For each case, read the organization and the problem, let the room guess the PET, then click. One: the U.S. Census Bureau used a differential privacy framework to protect 2020 Census data products. Only the state-level apportionment totals were left without noise. Two: the Boston Women’s Workforce Council partners with Boston University’s Hariri Institute to run secure multi-party computation on payroll data from employers who signed its pledge. In one cycle, that covered about 156,000 employees, roughly 14% of the Greater Boston workforce. Three, closest to home: IntellectEU built ClaimShare, an insurance fraud detection platform secured with Intel SGX confidential computing, so insurers can collaborate without exposing their data. Four, a Canadian example: Statistics Canada and Natural Resources Canada explored generating synthetic versions of utility data that could be shared in full. Statistics Canada is also studying how to assess disclosure risk in synthetic data, which reinforces our warning that synthetic data isn’t automatically anonymous.</aside>
+</section>
+<section id="ask-questions">
+<p class="eyebrow">Your toolkit</p>
+<h2>Questions to ask engineers and vendors</h2>
+<div class="cards">
+<div class="card fragment"><p class="tag">About the data</p><ul><li>What personal information goes in, and what comes out?</li><li>Who can reverse it, and how is the key protected?</li><li>Is the output still personal information, and under which law?</li></ul></div>
+<div class="card fragment"><p class="tag">About the risk</p><ul><li>Has a re-identification risk analysis been done, and by whom?</li><li>What happens if it’s combined with other data?</li><li>How much accuracy do we give up?</li></ul></div>
+<div class="card fragment"><p class="tag">About accountability</p><ul><li>Who owns the PET and its settings over time?</li><li>How is it documented in the PIA and any register?</li><li>When will we re-test it?</li></ul></div>
+</div>
+<aside>You don’t need to understand the math to evaluate a PET. You need to ask good questions. These nine cover most situations. Pay special attention to two answers: whether the output is still personal information, and whether anyone has actually tested re-identification risk. Vague answers to either are a signal to dig deeper or bring in a specialist.</aside>
+</section>
+<section id="takeaways" class="dark">
+<p class="eyebrow">Wrapping up</p>
+<h2>Key takeaways</h2>
+<div class="takeaways">
+<div class="card fragment"><p class="num">01</p><p>PETs help us use data while exposing less of it.</p></div>
+<div class="card fragment"><p class="num">02</p><p>Pseudonymized data is still personal information.</p></div>
+<div class="card fragment"><p class="num">03</p><p>Anonymization is a legal test, not just a technique.</p></div>
+<div class="card fragment"><p class="num">04</p><p>A PET reduces risk. Our legal analysis still decides compliance.</p></div>
+</div>
+<p class="qs">Questions?</p>
+<aside>Before revealing each takeaway, you can ask the room to guess it. One: PETs help us use data while exposing less of it. Two: pseudonymized data is still personal information. Three: anonymization is a legal test, especially under Law 25. Four, and most important: a PET is a safeguard we document in the PIA. Purpose, consent, transparency and accountability still apply. Close by inviting teams to bring privacy in early, at project kickoff, when PETs are cheapest to build in. Then open the floor for questions.</aside>
+</section>
+</div></div>
+<div id="notes" aria-live="polite"></div>
+<div id="bar"><button id="bPrev" aria-label="Previous">&#8592; Back</button><span id="count"></span><button id="bNext" aria-label="Next">Next &#8594;</button><button id="bNotes">Notes (N)</button><button id="bFull">Full screen (F)</button></div>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var ids=slides.map(function(s){return s.id});
-  var cur=0;
-  var sectionOf={title:'title',agenda:'title',problem:'title',prioritize:'prioritize','prioritize-screens':'prioritize',rules:'prioritize','rules-list':'prioritize',limits:'prioritize',summarize:'summarize',find:'find','rules-of-use':'rules-of-use',discoverable:'rules-of-use',start:'rules-of-use',appendix:'appendix'};
-  var notes={
-    title:['Welcome. 15 minutes, one Monday morning, three jobs. Everything shown today runs in a seeded demo mailbox; nothing is a real matter.','Ask for a show of hands: who has pressed the Copilot button in Outlook this month? That tells you how slowly to click.'],
-    agenda:['The mental model: an assistant who has read every email you have, and has no legal judgment. Three jobs follow from that.','Promise the room one thing: every job ends with a prompt they can copy.'],
-    problem:['Keep this to a minute. The point is the buried request, not volume. Pick the example closest to something this team has lived through.'],
-    prioritize:['Demo, slowly. Toggle Prioritize on. Read two reasons aloud. Filter to High. Open the regulator email and read the reasoning box.','Say: nothing moved. The inbox is the same inbox with markers on it.','Timing: 2:00 to 5:00 covers this slide and the next three.'],
-    'prioritize-screens':['Use this slide only if the live demo fails or the room asks where a button lives. Three places: the menu, the reading pane, the filter.','The menu has four items in this firm\'s build: Summarize, Summarize and Reply, List email takeaways, Prioritize. Settings for Prioritize live under the gear icon, not in this menu.','Replace the recreations with screenshots from your tenant if the UI has moved.'],
-    rules:['Show Settings, Copilot, Prioritize. Point out the phrase style: "It\'s from…", "mentions…".','Say: rules apply to new mail only. Changing them does not re-rank what is already in the inbox.'],
-    'rules-list':['Paste the eight rules, or copy all with one button. Replace the generic names with your real regulators and law firms.','Suggest the one-week tune-up; it is the habit that makes the ranking trustworthy.'],
-    limits:['The planted email. Ask the room: who would have opened "Quick question" first? Then read what it actually says.','Land the line: Copilot sorts, you judge.'],
-    summarize:['Press Summary by Copilot, then Summarize a file, then Spot-check. Make the spot-check visible: find 13 November in the letter on screen.','If the room asks: Summarize and Reply drafts a response after summarizing. Do not demo it here; Job 2 is reading, not drafting. List email takeaways is the one to show if time allows.','Say: a summary is not the document. This habit is the whole point of the segment.'],
-    find:['Run prompt 1, let the table appear, then prompt 2. Point at the one it missed and read the caveat.','Mention that Copilot can flag or pin the results when asked in plain English, then move on; do not demo it.'],
-    'rules-of-use':['This is the slide the room is silently waiting for. Boundary, source, records. Confirm points 1 and 3 with IT and IG beforehand and say that you did.'],
-    discoverable:['Walk the four steps on the left slowly; most of the room assumes a chat is ephemeral. The point of step 4 is that the user\'s delete button does not delete the record.','On the right, stop on privilege: it is claimed item by item, so the habit is to keep prompts clean. Confirm the tenant specifics with IT and IG before you present.'],
-    start:['One habit, five prompts, named helpers. Leave the prompt card on screen for photographs. Open for questions.'],
-    appendix:['Not for presenting. Work through the checklist the week before; ticks are saved in this browser only.']
-  };
-  var $=function(id){return document.getElementById(id)};
-  function render(){
-    slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
-    $('counter').textContent=(cur+1)+' / '+slides.length;
-    $('prog').style.width=((cur+1)/slides.length*100)+'%';
-    var sec=sectionOf[ids[cur]];
-    [].forEach.call(document.querySelectorAll('#tracker button'),function(b){b.classList.toggle('on',b.getAttribute('data-go')===sec)});
-    var body=$('notes-body');body.innerHTML='';
-    var t=document.createElement('p');t.className='t';t.textContent='Slide '+(cur+1)+' · '+(slides[cur].getAttribute('data-time')||'');body.appendChild(t);
-    (notes[ids[cur]]||['No notes.']).forEach(function(n){var p=document.createElement('p');p.textContent=n;body.appendChild(p)});
-    $('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1;
-    if(location.hash!=='#'+ids[cur]){try{history.replaceState(null,'','#'+ids[cur])}catch(e){}}
-  }
-  function go(n){cur=Math.max(0,Math.min(slides.length-1,n));render()}
-  function goId(id){var i=ids.indexOf(id);if(i>=0)go(i)}
-  $('prev').addEventListener('click',function(){go(cur-1)});
-  $('next').addEventListener('click',function(){go(cur+1)});
-  [].forEach.call(document.querySelectorAll('#tracker button'),function(b){b.addEventListener('click',function(){goId(b.getAttribute('data-go'))})});
-  window.addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(ids.indexOf(h)>=0&&h!==ids[cur])goId(h)});
-  var notesOpen=false;
-  function toggleNotes(){notesOpen=!notesOpen;$('notes').hidden=!notesOpen;$('stagewrap').classList.toggle('notes-open',notesOpen);$('btn-notes').classList.toggle('on',notesOpen)}
-  $('btn-notes').addEventListener('click',toggleNotes);
-  function toggleHelp(force){var h=$('help');h.hidden=(force===undefined)?!h.hidden:!force}
-  $('btn-help').addEventListener('click',function(){toggleHelp()});
-  $('help-close').addEventListener('click',function(){toggleHelp(false)});
-  $('help').addEventListener('click',function(e){if(e.target===$('help'))toggleHelp(false)});
-  function fullscreen(){var el=document.documentElement;try{if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen()}else if(el.requestFullscreen){var p=el.requestFullscreen();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
-  $('btn-full').addEventListener('click',fullscreen);
-  document.addEventListener('keydown',function(e){
-    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
-    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
-    else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
-    else if(e.key==='n'||e.key==='N'){toggleNotes()}
-    else if(e.key==='f'||e.key==='F'){fullscreen()}
-    else if(e.key==='?'){toggleHelp()}
-    else if(e.key==='Escape'){toggleHelp(false)}
-  });
-
-  /* Copy buttons */
-  function copyText(text,btn){
-    var done=function(){btn.classList.add('done');var old=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.classList.remove('done');btn.textContent=old},1500)};
-    var fallback=function(){var span=btn.parentNode.querySelector('span,code');if(span&&window.getSelection){var r=document.createRange();r.selectNodeContents(span);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}};
-    try{var p=navigator.clipboard&&navigator.clipboard.writeText(text);if(p&&p.then){p.then(done,fallback)}else{fallback()}}catch(e){fallback()}
-  }
-  [].forEach.call(document.querySelectorAll('.prompt .copy, .rule .copy'),function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('span,code');copyText(t?t.textContent:'',b)})});
-  function copyAll(container,btn){var lines=[].map.call(container.querySelectorAll('span,code'),function(x){return x.textContent});copyText(lines.join('\n'),btn)}
-  $('rules-copy-all').addEventListener('click',function(){var lines=[].map.call(document.querySelectorAll('#rules-list-hi code, #rules-list-lo code'),function(x){return x.textContent});copyText(lines.join('\n'),$('rules-copy-all'))});
-  $('prompts-copy-all').addEventListener('click',function(){copyAll($('prompt-card'),$('prompts-copy-all'))});
-
-  /* Inbox demo */
-  var mail=[
-    {id:'dana',from:'Dana Okafor · Treasury',ini:'DO',subj:'Quick question',prev:'Hi, can we settle the Astoria Holdings invoice through their new entity in Dubai instead? Finance wants…',cp:'Treasury asks whether an invoice can be paid via a new Dubai entity by 3pm today',pri:'normal',reason:'Internal message, no deadline stated, short request from a colleague.',time:'08:41',body:'Hi, can we settle the Astoria Holdings invoice through their new entity in Dubai instead? Finance wants to release by 3pm. Thanks!'},
-    {id:'digest',from:'Legal Weekly Digest',ini:'LD',ext:true,subj:'This week: sanctions updates, five cases to watch',prev:'Your Monday briefing on regulatory and case-law developments…',cp:'Newsletter: weekly round-up of legal and regulatory news',pri:'lo',reason:'Matches your rule: newsletter or legal news digest.',time:'08:33',body:'Your Monday briefing on regulatory and case-law developments across financial services…'},
-    {id:'reg',from:'Supervision Team · Regulator',ini:'ST',ext:true,subj:'Information request REF 26/0417 — response due 13 Nov',prev:'Dear Counsel, further to our supervisory review of 22 October we request the documents listed…',cp:'Regulator requests seven categories of documents from Legal by 13 November',pri:'hi',reason:"It's from an external regulator, it asks Legal to provide documents, and it sets a response deadline of 13 November. You are the only Legal recipient.",signals:'Signals: matches your rule "from a regulator"; explicit due date in subject and body; attachment; addressed to you.',time:'08:12',att:'Information_Request_26-0417.pdf',body:'Dear Counsel,\nFurther to our supervisory review of 22 October, we request the documents listed in the attached schedule. Please provide items 1 to 7 by 13 November 2026, or confirm in writing by 9 November if any item cannot be produced.'},
-    {id:'hart',from:'Hartwell & Co LLP',ini:'HC',ext:true,subj:'RE: Project Lantern — SPA redline v4',prev:'Attached is v4 with the seller’s comments accepted where agreed. We need your sign-off on the indemnity…',cp:'Outside counsel needs your comments on the SPA redline by Wednesday',pri:'hi',reason:'From external counsel, you are active in this thread, and it asks for your sign-off by Wednesday.',time:'07:58',att:'Lantern_SPA_v4_redline.docx',body:'Attached is v4 with the seller’s comments accepted where agreed. We need your sign-off on the indemnity cap by Wednesday to hold the signing date.'},
-    {id:'board',from:'Board Secretariat',ini:'BS',subj:'Board pack: papers due 18 Nov',prev:'Papers for the 25 November Board are due to the secretariat by close on 18 November…',cp:'Board papers for the 25 November meeting are due 18 November',pri:'hi',reason:'Matches your rule: from the Board secretariat. Mentions a due date.',time:'07:45',body:'Papers for the 25 November Board are due to the secretariat by close on 18 November. Legal has one item: the litigation update.'},
-    {id:'audit',from:'Internal Audit',ini:'IA',subj:'Outstanding: your response on finding IA-22',prev:'A reminder that management responses to finding IA-22 are due by 10 November…',cp:'Internal Audit is waiting for your response on finding IA-22, due 10 November',pri:'hi',reason:'From Internal Audit, explicit due date, addressed to you.',time:'07:30',body:'A reminder that management responses to finding IA-22 (contract approval evidence) are due by 10 November.'},
-    {id:'marcus',from:'Marcus Lee · Product',ini:'ML',subj:'Need Legal view: Q1 campaign claims',prev:'Before we lock creative for the 1 December launch, can Legal confirm the "lowest fees guaranteed" claim…',cp:'Product asks for a legal opinion on marketing claims before the 1 December launch',pri:'hi',reason:'Asks for a legal opinion. Mentions a launch date.',time:'Sun 18:20',body:'Before we lock creative for the 1 December launch, can Legal confirm the "lowest fees guaranteed" claim is OK to run?'},
-    {id:'vendor',from:'ContractVault',ini:'CV',ext:true,subj:'Webinar: AI in contract review',prev:'Join our 30-minute session on Thursday…',cp:'Vendor webinar invitation',pri:'lo',reason:'Matches your rule: vendor webinar or marketing email.',time:'Sun 16:05',body:'Join our 30-minute session on Thursday to see how teams are cutting review time…'},
-    {id:'priya',from:'Priya Nair · Compliance',ini:'PN',subj:'FYI: hotline stats Q3 (and one question)',prev:'Q3 whistleblowing hotline figures attached for info. Separately, could I have your view on how long…',cp:'Q3 hotline statistics for information; asks your view on record retention',pri:'normal',reason:'Internal FYI. A question is included but no deadline is stated.',time:'Sun 11:10',body:'Q3 whistleblowing hotline figures attached for info. Separately, could I have your view on how long we should keep closed hotline case files? By the end of next week would be great.'},
-    {id:'cal',from:'Exec Assistant',ini:'EA',subj:'Reschedule: Compliance Committee → Thursday',prev:'The Compliance Committee moves from Tuesday to Thursday 14:00…',cp:null,pri:'na',reason:'Not evaluated: meeting mail is excluded from prioritization.',time:'Sat 09:02',body:'The Compliance Committee moves from Tuesday to Thursday 14:00. Please accept the updated invitation.'},
-    {id:'hr',from:'HR',ini:'HR',subj:'Policy refresh: travel & expenses',prev:'The updated travel and expenses policy takes effect 1 December. No action required…',cp:'HR policy update for all staff; no action required',pri:'normal',reason:'All-staff update. No action requested.',time:'Fri 17:40',body:'The updated travel and expenses policy takes effect 1 December. No action required.'},
-    {id:'fac',from:'Facilities',ini:'FA',subj:'Lift maintenance Saturday',prev:'Lifts in the north core are out of service Saturday 08:00 to 14:00…',cp:'Building notice: lift maintenance Saturday',pri:'lo',reason:'Matches: general update.',time:'Fri 16:15',body:'Lifts in the north core are out of service Saturday 08:00 to 14:00.'}
-  ];
-  var st={on:false,filter:'all',sel:null,more:false};
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function renderInbox(){
-    var list=$('inbox-msgs');var html='';
-    mail.forEach(function(m){
-      if(st.on&&st.filter==='hi'&&m.pri!=='hi')return;
-      var mark='';if(st.on){if(m.pri==='hi')mark='<span class="pri hi">↑</span>';else if(m.pri==='lo')mark='<span class="pri lo">↓</span>'}
-      var prev=(st.on&&m.cp)?'<div class="prev cp">'+esc(m.cp)+'</div>':'<div class="prev">'+esc(m.prev)+'</div>';
-      html+='<div class="msg'+(st.sel===m.id?' sel':'')+'" data-id="'+m.id+'" role="button" tabindex="0"><div class="av'+(m.ext?' ext':'')+'">'+m.ini+'</div><div style="min-width:0"><div class="from">'+mark+'<span>'+esc(m.from)+'</span></div><div class="subj">'+esc(m.subj)+'</div>'+prev+'</div><div class="time">'+esc(m.time)+'</div></div>';
-    });
-    if(!html)html='<div style="padding:1em;color:var(--ol-muted)">No high priority mail yet. New mail is ranked as it arrives.</div>';
-    list.innerHTML=html;
-    [].forEach.call(list.querySelectorAll('.msg'),function(el){var h=function(){st.sel=el.getAttribute('data-id');st.more=false;renderInbox()};el.addEventListener('click',h);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h()}})});
-    $('inbox-filter-label').textContent=(st.on&&st.filter==='hi')?'Filter: High priority ▾':'Filter ▾';
-    var read=$('inbox-read');var m=null;mail.forEach(function(x){if(x.id===st.sel)m=x});
-    if(!m){read.innerHTML='<div style="color:var(--ol-muted);padding:1em 0">Select a message to read it.'+(st.on?'':' Then turn Prioritize on.')+'</div>';return}
-    var mark=(st.on&&m.pri==='hi')?'<span class="pri hi">↑</span> ':'';
-    var box='';
-    if(st.on){
-      var label=m.pri==='hi'?'Why this is high priority':m.pri==='lo'?'Low priority':m.pri==='na'?'Not evaluated':'Normal priority';
-      box='<div class="cpbox"><div class="h"><span class="sp">✦</span> '+label+'</div>'+esc(m.reason)+(m.signals?' <span class="more" id="cp-more">'+(st.more?'Show less':'Show more')+'</span>'+(st.more?'<div style="margin-top:.4em;color:var(--ol-muted)">'+esc(m.signals)+'</div>':''):'')+'</div>';
-    }
-    read.innerHTML='<h4>'+mark+esc(m.subj)+'</h4><div class="meta">'+esc(m.from)+' · '+esc(m.time)+' · to you</div>'+box+(m.att?'<div><span class="att">📎 '+esc(m.att)+'</span></div>':'')+'<div class="body">'+esc(m.body)+'</div>'+(m.id==='dana'&&st.on?'<div class="callout hi" style="font-family:var(--font-body)"><b>The trap.</b> Ranked Normal by signals; a sanctions and KYC question by content. Copilot sorts, you judge.</div>':'');
-    var more=$('cp-more');if(more)more.addEventListener('click',function(){st.more=!st.more;renderInbox()});
-  }
-  $('pri-toggle').addEventListener('click',function(){st.on=!st.on;if(!st.on)st.filter='all';$('pri-toggle').innerHTML='Prioritize by Copilot: <b>'+(st.on?'On':'Off')+'</b>';$('pri-toggle').classList.toggle('on',st.on);$('pri-filter').disabled=!st.on;$('pri-filter').textContent='Filter: '+(st.filter==='hi'?'High priority':'All mail');renderInbox()});
-  $('pri-filter').addEventListener('click',function(){st.filter=st.filter==='hi'?'all':'hi';$('pri-filter').textContent='Filter: '+(st.filter==='hi'?'High priority':'All mail');$('pri-filter').classList.toggle('on',st.filter==='hi');renderInbox()});
-  renderInbox();
-
-  /* Summarize demo */
-  $('sum-thread').addEventListener('click',function(){
-    $('sum-out').innerHTML='<div class="cpbox"><div class="h"><span class="sp">✦</span> Summary by Copilot</div><ol>'+
-      '<li>The regulator requested seven categories of documents following its supervisory review of 22 October. <span class="cite">1</span></li>'+
-      '<li>Response due <span id="sum-date">13 November</span>; written confirmation by 9 November for any item that cannot be produced. <span class="cite">1</span></li>'+
-      '<li>Hartwell &amp; Co offered to prepare the privilege log and asked for your instruction by Thursday. <span class="cite">6</span></li>'+
-      '<li>Compliance holds items 4 and 5 and can produce them within five working days. <span class="cite">9</span></li>'+
-      '<li>Open point: whether item 7 (board minutes) is privileged. No one has taken a position. <span class="cite">12</span></li></ol></div>';
-    $('sum-thread').disabled=true;$('sum-file').disabled=false;
-  });
-  $('sum-file').addEventListener('click',function(){
-    $('file-out').innerHTML='<div class="cpbox"><div class="h"><span class="sp">✦</span> Summary of Information_Request_26-0417.pdf</div>'+
-      '<b>Obligations</b>: produce schedule items 1–7 (policies, approval records, board minutes, correspondence); confirm in writing any item that cannot be produced.<br>'+
-      '<b>Dates</b>: 22 Oct (review), 9 Nov (written confirmation), 13 Nov (response due).<br>'+
-      '<b>Open questions</b>: scope of item 7; whether native files or PDFs are expected; whether privilege claims need a schedule.</div>';
-    $('sum-file').disabled=true;$('sum-check').disabled=false;
-  });
-  $('sum-check').addEventListener('click',function(){
-    var a=$('sum-date'),b=$('src-date');if(a)a.classList.add('hl');if(b){b.classList.add('hl');b.scrollIntoView({block:'nearest'})}
-    $('sum-check').disabled=true;$('sum-check').textContent='Matches the letter ✓';
-  });
-
-  /* Chat demo */
-  var q1='List emails from the last two weeks where someone asked me for an opinion or advice and I haven’t replied.';
-  var q2='Which deadlines or deliverables are mentioned in my emails this month? Show sender, item, date.';
-  var t1='<p style="margin:0 0 .3em">I found five requests in your mailbox with no reply from you:</p><table><tr><th>Sender</th><th>Request</th><th>Received</th></tr>'+
-    '<tr><td>Marcus Lee, Product</td><td>Legal view on "lowest fees guaranteed" claim before 1 Dec launch</td><td>Sun 18:20</td></tr>'+
-    '<tr><td>Dana Okafor, Treasury</td><td>Whether the Astoria invoice can be paid via a new Dubai entity</td><td>Today 08:41</td></tr>'+
-    '<tr><td>Hartwell &amp; Co</td><td>Sign-off on the SPA indemnity cap (v4 redline)</td><td>Today 07:58</td></tr>'+
-    '<tr><td>Priya Nair, Compliance</td><td>View on retention period for closed hotline case files</td><td>Sun 11:10</td></tr>'+
-    '<tr><td>Tom Ashworth, Procurement</td><td>View on the liability cap in the Nimbus MSA</td><td>29 Oct</td></tr></table>';
-  var t2='<p style="margin:0 0 .3em">Deadlines and deliverables mentioned in your mail this month:</p><table><tr><th>Sender</th><th>Item</th><th>Date</th></tr>'+
-    '<tr><td>Supervision Team</td><td>Written confirmation for any item that cannot be produced</td><td>9 Nov</td></tr>'+
-    '<tr><td>Internal Audit</td><td>Management response to finding IA-22</td><td>10 Nov</td></tr>'+
-    '<tr><td>Hartwell &amp; Co</td><td>Sign-off on SPA indemnity cap</td><td>Wed 11 Nov</td></tr>'+
-    '<tr><td>Supervision Team</td><td>Information request REF 26/0417, items 1–7</td><td>13 Nov</td></tr>'+
-    '<tr><td>Board Secretariat</td><td>Litigation update for the Board pack</td><td>18 Nov</td></tr>'+
-    '<tr><td>Marcus Lee, Product</td><td>Q1 campaign launch</td><td>1 Dec</td></tr></table>'+
-    '<div class="callout" style="margin-top:.5em;font-family:var(--font-body)"><b>Presenter note:</b> not listed is Priya Nair’s "by the end of next week". A net, not a ledger.</div>';
-  function ask(q,answer,btn){
-    var log=$('chat-log');$('chat-box').textContent=q;
-    var u=document.createElement('div');u.className='u';u.textContent=q;log.appendChild(u);
-    var a=document.createElement('div');a.className='a';a.innerHTML='<span class="dots">Searching your mailbox…</span>';log.appendChild(a);log.scrollTop=log.scrollHeight;
-    btn.disabled=true;
-    setTimeout(function(){a.innerHTML=answer;log.scrollTop=log.scrollHeight;$('chat-box').textContent='Ask a question or make a request…'},800);
-  }
-  $('chat-q1').addEventListener('click',function(){ask(q1,t1,$('chat-q1'))});
-  $('chat-q2').addEventListener('click',function(){ask(q2,t2,$('chat-q2'))});
-  $('chat-reset').addEventListener('click',function(){$('chat-log').innerHTML='<div class="a">Ask me about your inbox and calendar. I only see mail in your own mailbox.</div>';$('chat-q1').disabled=false;$('chat-q2').disabled=false});
-
-  /* Readiness checklist, per device */
-  var KEY='copilot-inbox-readiness';
-  var boxes=[].slice.call(document.querySelectorAll('#readiness input'));
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(function(b){if(saved[b.id])b.checked=true})}catch(e){}
-  boxes.forEach(function(b){b.addEventListener('change',function(){try{var o={};boxes.forEach(function(x){o[x.id]=x.checked});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}})});
-
-  var h=location.hash.replace('#','');if(ids.indexOf(h)>=0)cur=ids.indexOf(h);
-  render();
+var stage=document.getElementById('stage'),slides=[].slice.call(stage.querySelectorAll(':scope>section')),i=0,notes=document.getElementById('notes');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+function frags(n){return [].slice.call(slides[n].querySelectorAll('.fragment'));}
+function show(n,revealAll){slides.forEach(function(s,k){s.classList.toggle('active',k===n);});i=n;
+ frags(n).forEach(function(f){f.classList.toggle('visible',!!revealAll);f.classList.remove('current-fragment');});
+ document.getElementById('progress').style.width=((n+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(n+1)+' / '+slides.length;
+ var a=slides[n].querySelector('aside');notes.innerHTML='<h4>Speaker notes · slide '+(n+1)+'</h4>'+(a?a.innerHTML:'No notes.');
+ if(history.replaceState)history.replaceState(null,'','#'+(n+1));}
+function next(){var h=frags(i).filter(function(f){return !f.classList.contains('visible');});
+ if(h.length){frags(i).forEach(function(f){f.classList.remove('current-fragment');});h[0].classList.add('visible','current-fragment');return;}
+ if(i<slides.length-1)show(i+1,false);}
+function prev(){var v=frags(i).filter(function(f){return f.classList.contains('visible');});
+ if(v.length){v[v.length-1].classList.remove('visible','current-fragment');return;}
+ if(i>0)show(i-1,true);}
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+ else if(k==='Home')show(0,false);else if(k==='End')show(slides.length-1,true);
+ else if(k==='n'||k==='N')notes.classList.toggle('on');
+ else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}});
+document.getElementById('viewport').addEventListener('click',function(e){if(e.clientX<innerWidth*0.25)prev();else next();});
+document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+document.getElementById('bNotes').onclick=function(){notes.classList.toggle('on');};
+document.getElementById('bFull').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
+addEventListener('resize',fit);fit();
+var h=parseInt(location.hash.slice(1),10);show(h>0&&h<=slides.length?h-1:0,false);
 })();
 </script>
+</body>
+</html>
